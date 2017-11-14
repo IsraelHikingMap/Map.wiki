@@ -5,14 +5,23 @@ Following [issue 93 - Switch from Maperitive to Vector format ](../issues/93) he
 The setup is based on the [Linux instructions](https://switch2osm.org/serving-tiles/manually-building-a-tile-server-14-04/).
 1. Download and execute the [PostgreSQL installer](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads#windows)
 2. Follow the instructions for [PostGIS installation](https://wiki.openstreetmap.org/wiki/PostGIS/Installation)
-3. [osm2pgsql](https://github.com/openstreetmap/osm2pgsql/blob/master/docs/usage.md#command-line-usage): Unofficial builds are available from [AppVeyor](https://ci.appveyor.com/project/openstreetmap/osm2pgsql/history). The latest release is [0.92.0](https://ci.appveyor.com/api/projects/openstreetmap/osm2pgsql/artifacts/osm2pgsql_Release.zip?tag=0.92.0).    
+3. Open a psql session as the postgres user, execute the command `\password gisuser`, and add a password for the `gisuser` account.
+4. Edit `"%USERPROFILE%"\AppData\Roaming\postgresql\pgpass.conf` and enter the postgress and gisuser passwords
+
+   ```
+   localhost:5432:*:postgres:replace_with_postgres_password
+   localhost:5432:*:gisuser:replace_with_gisuser_password
+   ```
+
+4. [osm2pgsql](https://github.com/openstreetmap/osm2pgsql/blob/master/docs/usage.md#command-line-usage): Unofficial builds are available from [AppVeyor](https://ci.appveyor.com/project/openstreetmap/osm2pgsql/history). The latest release is [0.92.0](https://ci.appveyor.com/api/projects/openstreetmap/osm2pgsql/artifacts/osm2pgsql_Release.zip?tag=0.92.0).    
    As administrator:
    1. Unzip the archive into `C:\Program Files (x86)`
    2. Run `mkdir C:\libs\share`
    3. Run `mklink /D C:\libs\share\osm2pgsql "C:\Program Files (x86)\osm2pgsql-bin"`
-4. From the `Map` directory, populate the database with
+5. From the `Map` directory, populate the database with
+
    ```
-   "C:\Program Files (x86)\osm2pgsql-bin\osm2pgsql.exe" --user postgres --slim --create --database gis Cache\Hebrew\israel-and-palestine-latest.osm.pbf
+   "C:\Program Files (x86)\osm2pgsql-bin\osm2pgsql.exe" --user gisuser --slim --create --database gis Cache\Hebrew\israel-and-palestine-latest.osm.pbf
    ```
 
 ### Misc. Notes
@@ -38,13 +47,15 @@ Geoserver is a Java-based solution serving raster and vector geo data.
 3. Open http://localhost:8088/geoserver/web and login as admin
 4. Data&rarr;Workspaces&rarr;[Add new workspace](http://localhost:8088/geoserver/web/wicket/bookmarkable/org.geoserver.web.data.workspace.WorkspaceNewPage) named "osm" and make it the default.    
    ![image](https://user-images.githubusercontent.com/1304610/32771477-77e40eee-c92b-11e7-8a3d-073763c694a8.png)
-5. Data&rarr;Stores&rarr;[Add new store](http://localhost:8088/geoserver/web/wicket/bookmarkable/org.geoserver.web.data.store.NewDataPage)&rarr;PoatGIS for the osm2pgsql data    
-   ![image](https://user-images.githubusercontent.com/1304610/32772278-12227408-c92e-11e7-877c-bba75d6d207e.png)
+5. Data&rarr;Stores&rarr;[Add new store](http://localhost:8088/geoserver/web/wicket/bookmarkable/org.geoserver.web.data.store.NewDataPage)&rarr;PoatGIS for the osm2pgsql data
 
-   with the appropriate PostGIS user and password:
-
-   ![image](https://user-images.githubusercontent.com/1304610/32772430-8299a99a-c92e-11e7-9c8c-ee266b6a0aba.png)
-   
+   |Field|Contents|
+   |---|---|
+   |Data source name|osm2pgsql|
+   |Description|OSM data imported with osm2pgsql|
+   |Database|gis|
+   |User|gisuser|
+   |Password|_The gisuser password_|
 
 ### Misc. Notes
 #### Fix for Java updates
