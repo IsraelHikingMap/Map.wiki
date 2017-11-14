@@ -6,6 +6,7 @@ The setup is based on the [Linux instructions](https://switch2osm.org/serving-ti
 1. Download and execute the [PostgreSQL installer](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads#windows)
 2. Follow the instructions for [PostGIS installation](https://wiki.openstreetmap.org/wiki/PostGIS/Installation)
 3. Open a psql session as the postgres user, execute the command `\password gisuser`, and add a password for the `gisuser` account.
+3. Run `pgsql -c "\password gisuser"` and add a password for the `gisuser` account.
 4. Edit `"%USERPROFILE%"\AppData\Roaming\postgresql\pgpass.conf` and enter the postgress and gisuser passwords
 
    ```
@@ -25,6 +26,8 @@ The setup is based on the [Linux instructions](https://switch2osm.org/serving-ti
    ```
 
 ### Misc. Notes
+#### Running `pgsql`
+Interactive `pgsql` window can be launched from the start button. Command-line `pgsql` can be run from the `bin` sub-dircetory of the Postgres installation directory
 #### pgql Code Page Warning
 Run `chcp 1252` to avoid
 ```
@@ -46,7 +49,12 @@ Geoserver is a Java-based solution serving raster and vector geo data.
 
 3. Open http://localhost:8088/geoserver/web and login as admin
 4. Data&rarr;Workspaces&rarr;[Add new workspace](http://localhost:8088/geoserver/web/wicket/bookmarkable/org.geoserver.web.data.workspace.WorkspaceNewPage) named "osm" and make it the default.    
-   ![image](https://user-images.githubusercontent.com/1304610/32771477-77e40eee-c92b-11e7-8a3d-073763c694a8.png)
+
+   |Field|Contents|
+   |---|---|
+   |Name|osm|
+   |Namespace|http://openstreetmap.org|
+   |Default workspace|_yes_|
 5. Data&rarr;Stores&rarr;[Add new store](http://localhost:8088/geoserver/web/wicket/bookmarkable/org.geoserver.web.data.store.NewDataPage)&rarr;PoatGIS for the osm2pgsql data
 
    |Field|Contents|
