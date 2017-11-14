@@ -5,8 +5,7 @@ Following [issue 93 - Switch from Maperitive to Vector format ](../issues/93) he
 The setup is based on the [Linux instructions](https://switch2osm.org/serving-tiles/manually-building-a-tile-server-14-04/).
 1. Download and execute the [PostgreSQL installer](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads#windows)
 2. Follow the instructions for [PostGIS installation](https://wiki.openstreetmap.org/wiki/PostGIS/Installation)
-3. Open a psql session as the postgres user, execute the command `\password gisuser`, and add a password for the `gisuser` account.
-3. Run `pgsql -c "\password gisuser"` and add a password for the `gisuser` account.
+3. run `bin\psql -U postgres -c "\password gisuser"` in the Postgres installation directory and add a password for the `gisuser` account.
 4. Edit `"%USERPROFILE%"\AppData\Roaming\postgresql\pgpass.conf` and enter the postgress and gisuser passwords
 
    ```
@@ -64,6 +63,10 @@ Geoserver is a Java-based solution serving raster and vector geo data.
    |Database|gis|
    |User|gisuser|
    |Password|_The gisuser password_|
+6. Data&rarr;Layers&rarr;[Add a new layer](http://localhost:8088/geoserver/web/wicket/bookmarkable/org.geoserver.web.data.layer.NewLayerPage)&rarr; Add layer from: `osm:osm2pgsl`. For of the layers: planet_osm_line, planet_osm_point, planet_osm_polygon, and planet_osm_roads:
+   1. Click `Publish`    
+   2. Under **Bounding Boxes** click `Compute from data` for the Native Bounding Box and then click `Compute from native bounds` for the Lat/Lon Bounding Box.
+   3. Click `Save`
 
 ### Misc. Notes
 #### Fix for Java updates
