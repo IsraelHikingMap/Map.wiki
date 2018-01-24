@@ -7,9 +7,18 @@ This setup process must be run from the Administrator account. The setup is base
     * Consider using "English" or "C" language to avoid incompatibilities in the command line window.
     * Take care to define the appropriate location of the Data Directory.
 
-      <img src="https://user-images.githubusercontent.com/19352733/35317839-58577cbc-00e1-11e8-891b-638fb6ad276d.png" alt="Data Directory default is under the installation directory" width="50%">
+      <img src="https://user-images.githubusercontent.com/19352733/35317839-58577cbc-00e1-11e8-891b-638fb6ad276d.png" alt="Data Directory default is under the installation directory" width="67%">
 
-    * No need to run PostGIS Stack Builder at the end of the installation.
+    * This is the setup used for this installation
+
+      <img src="https://user-images.githubusercontent.com/19352733/35319935-a28c70a4-00ea-11e8-9f00-1d9007a8491b.png"  width="67%">
+      
+    * Select the installation of Spatial Extensions &larr; PostGIS in the Stack Builder at the end of the installation.
+
+      <img src="https://user-images.githubusercontent.com/19352733/35326526-9cd9dc36-00ff-11e8-99a0-c2a2b92c7cd7.png"  width="67%">
+      
+      <img src="https://user-images.githubusercontent.com/19352733/35326810-813154f4-0100-11e8-85db-1b1abdf498d8.png"  width="67%">
+
 4. Create a password file
     * Run `mkdir C:\Users\Administrator\AppData\Roaming\postgresql` 
     * Edit `C:\Users\Administrator\AppData\Roaming\postgresql\pgpass.conf` and enter the postgress and gisuser passwords.
@@ -19,6 +28,7 @@ This setup process must be run from the Administrator account. The setup is base
        localhost:5432:*:gisuser:replace_with_gisuser_password
        ```
 
+##
 2. In the PostGIS installation directory, follow the instructions for [creating a database](https://wiki.openstreetmap.org/wiki/PostGIS/Installation#Windows_2).
 3. In the PostGIS installation directory, follow the instructions for [activating PostGIS](https://wiki.openstreetmap.org/wiki/PostGIS/Installation#Activate_PostGIS).
 4. Edit `"%USERPROFILE%"\AppData\Roaming\postgresql\pgpass.conf` and enter the postgress and gisuser passwords.
