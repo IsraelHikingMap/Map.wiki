@@ -18,6 +18,7 @@ This setup process must be run from the Administrator account. The setup is base
       <img src="https://user-images.githubusercontent.com/19352733/35326526-9cd9dc36-00ff-11e8-99a0-c2a2b92c7cd7.png"  width="67%">
       
       <img src="https://user-images.githubusercontent.com/19352733/35326810-813154f4-0100-11e8-85db-1b1abdf498d8.png"  width="67%">
+      Approve all settings of environment variables and the Raster out of the DB.
 
 4. Create a password file
     * Run `mkdir C:\Users\Administrator\AppData\Roaming\postgresql` 
