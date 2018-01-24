@@ -1,10 +1,10 @@
 Following [issue 93 - Switch from Maperitive to Vector format ](../issues/93) here is a capture of related topic
 
-## PostGIS
+## osm2pgsql
 ### Setup for Windows
 The setup is based on the [Linux instructions](https://switch2osm.org/serving-tiles/manually-building-a-tile-server-14-04/).
 1. Download and execute the [PostgreSQL installer](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads#windows)
-2. Follow the instructions for [PostGIS installation](https://wiki.openstreetmap.org/wiki/PostGIS/Installation)
+2. Follow the instructions for [creating a database](https://wiki.openstreetmap.org/wiki/PostGIS/Installation#Windows_2) and (activating PostGIS)[https://wiki.openstreetmap.org/wiki/PostGIS/Installation#Activate_PostGIS]
 3. run `bin\psql -U postgres -c "\password gisuser"` in the Postgres installation directory and add a password for the `gisuser` account.
 4. Edit `"%USERPROFILE%"\AppData\Roaming\postgresql\pgpass.conf` and enter the postgress and gisuser passwords
 
