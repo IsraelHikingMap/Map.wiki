@@ -2,11 +2,26 @@ Following [issue 93 - Switch from Maperitive to Vector format ](../issues/93) he
 
 ## osm2pgsql
 ### Setup for Windows
-The setup is based on the [Linux instructions](https://switch2osm.org/serving-tiles/manually-building-a-tile-server-14-04/).
-1. Download and execute the [PostgreSQL installer](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads#windows)
-2. Follow the instructions for [creating a database](https://wiki.openstreetmap.org/wiki/PostGIS/Installation#Windows_2) and (activating PostGIS)[https://wiki.openstreetmap.org/wiki/PostGIS/Installation#Activate_PostGIS]
-3. run `bin\psql -U postgres -c "\password gisuser"` in the Postgres installation directory and add a password for the `gisuser` account.
-4. Edit `"%USERPROFILE%"\AppData\Roaming\postgresql\pgpass.conf` and enter the postgress and gisuser passwords
+This setup process must be run from the Administrator account. The setup is based on the [Linux instructions](https://switch2osm.org/serving-tiles/manually-building-a-tile-server-14-04/).
+1. Download and execute the [PostgreSQL installer](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads#windows) for your platform. 
+    * Consider using "English" or "C" language to avoid incompatibilities in the command line window.
+    * Take care to define the appropriate location of the Data Directory.
+
+      <img src="https://user-images.githubusercontent.com/19352733/35317839-58577cbc-00e1-11e8-891b-638fb6ad276d.png" alt="Data Directory default is under the installation directory" width="50%">
+
+    * No need to run PostGIS Stack Builder at the end of the installation.
+4. Create a password file
+    * Run `mkdir C:\Users\Administrator\AppData\Roaming\postgresql` 
+    * Edit `C:\Users\Administrator\AppData\Roaming\postgresql\pgpass.conf` and enter the postgress and gisuser passwords.
+
+       ```
+       localhost:5432:*:postgres:replace_with_postgres_password
+       localhost:5432:*:gisuser:replace_with_gisuser_password
+       ```
+
+2. In the PostGIS installation directory, follow the instructions for [creating a database](https://wiki.openstreetmap.org/wiki/PostGIS/Installation#Windows_2).
+3. In the PostGIS installation directory, follow the instructions for [activating PostGIS](https://wiki.openstreetmap.org/wiki/PostGIS/Installation#Activate_PostGIS).
+4. Edit `"%USERPROFILE%"\AppData\Roaming\postgresql\pgpass.conf` and enter the postgress and gisuser passwords.
 
    ```
    localhost:5432:*:postgres:replace_with_postgres_password
