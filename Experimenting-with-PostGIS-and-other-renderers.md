@@ -161,7 +161,9 @@ Download and run the [​64bit](http://download.osgeo.org/osgeo4w/osgeo4w-setup-
 
 ## MapProxy 
 ### Installation
+Based on [MapProxy installation on OSGeo4W](https://mapproxy.org/docs/latest/install_osgeo4w.html)
 Run the osgeo4w shell: `C:\OSGeo4W64\OSGeo4W.bat`
 - `pip install --upgrade setuptools` [to avoid potential `ImportError: No module named pkg_resources`]
-- `pip install MapProxy`
+- `pip install mapproxy`
+- `pip install pyproj` [to be on the safe side]
 
