@@ -151,3 +151,16 @@ Google-compatible tile numbers are available through the [GMaps service](http://
 ```
 http://localhost:8080/geoserver/gwc/service/gmaps?layers=nurc:Arc_Sample&zoom=1&x=0&y=0&format=image/png
 ```
+
+## OSGeo4W64 
+### Installation
+Download and run the [​64bit](http://download.osgeo.org/osgeo4w/osgeo4w-setup-x86_64.exe) OSGeo4W network installer
+- "Express Desktop Install"
+- "Install from Internet"
+- "C:\OSGeo4W64" as root directory for all users
+
+## MapProxy 
+### Installation
+Run the osgeo4w shell: `C:\OSGeo4W64\OSGeo4W.bat`
+- `pip install MapProxy`
+
