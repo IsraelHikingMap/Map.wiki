@@ -145,3 +145,9 @@ Geoserver is a Java-based solution serving raster and vector geo data.
 ### Misc. Notes
 #### Fix for Java updates
 Java executable is hard-coded into `startup.bat`. To avoid issues when Java is updated, use `"%JAVA_HOME%\bin\java.exe"` 
+#### Tile numbers compatibility with OSM
+GeoServer usually numbers the tiles from the South West corner, while OSM and Google use the North West corner.
+Google-compatible tile numbers are available through the [GMaps service](http://geowebcache.org/docs/current/services/gmaps.html) of GeoWebCache. For example:
+```
+http://localhost:8080/geoserver/gwc/service/gmaps?layers=nurc:Arc_Sample&zoom=1&x=0&y=0&format=image/png
+```
