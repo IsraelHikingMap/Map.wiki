@@ -76,7 +76,9 @@ Use `-O` or `--no-owner` to skip restoration of object ownership
 Geoserver is a Java-based solution serving raster and vector geo data.
 
 ### Setup for Windows
-1. Download and install the [**Stable** release](http://geoserver.org/download/). Consider installing it as a service.
+1. Download and install the [**Stable** release](http://geoserver.org/download/). 
+   - Consider installing it as a service.
+   - Allow MapProxy to use port 8080 by using port 8088 or some other port of your choice.
 
 2. If GeoServer was __not__ installed as a service, run`"%GEOSERVER_HOME%"\bin\startup.bat` and wait for the message
    ```
