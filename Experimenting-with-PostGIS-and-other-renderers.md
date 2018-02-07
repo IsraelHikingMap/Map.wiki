@@ -168,4 +168,23 @@ Run the osgeo4w shell: `C:\OSGeo4W64\OSGeo4W.bat`
 - `pip install --upgrade setuptools` [to avoid potential `ImportError: No module named pkg_resources`]
 - `pip install mapproxy`
 - `pip install pyproj` [to be on the safe side]
+### Create a configuration
+To create a new set of configuration files for MapProxy call:
+```
+mapproxy-util create -t base-config mymapproxy
+```
+
+This will create a mymapproxy directory with a minimal example configuration (`mapproxy.yaml` and `seed.yaml`) and two full example configuration files (`full_example.yaml` and `full_seed_example.yaml`).
+
+Refer to the configuration documentation for more information. With the default configuration the cached data will be placed in the `cache_data` subdirectory.
+###Start the test server
+To start a test server:
+```
+cd mymapproxy
+mapproxy-util serve-develop mapproxy.yaml
+```
+There is already a test layer configured that obtains data from the Omniscale OpenStreetMap WMS. Feel free to use this service for testing.
+
+MapProxy comes with a demo service that lists all configured WMS and TMS layers. You can access that service at http://localhost:8080/demo/
+
 
