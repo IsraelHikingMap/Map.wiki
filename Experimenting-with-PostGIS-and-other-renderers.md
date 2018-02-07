@@ -78,7 +78,7 @@ Geoserver is a Java-based solution serving raster and vector geo data.
 ### Setup for Windows
 1. Download and install the [**Stable** release](http://geoserver.org/download/). 
    - Consider installing it as a service.
-   - Allow MapProxy to use port 8080 by using port 8088 or some other port of your choice.
+   - Allow MapProxy to use port 8080 by using port 8088 or some other port of your choice. If needed, the port number can be [changed after installation](https://www.esdm.co.uk/how-to-change-the-port-for-geoserver-on-windows-with-jetty) in the registry.
 
 2. If GeoServer was __not__ installed as a service, run`"%GEOSERVER_HOME%"\bin\startup.bat` and wait for the message
    ```
